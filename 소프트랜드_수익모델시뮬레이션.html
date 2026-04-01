@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소프트랜드코리아 — 수익 모델 시뮬레이션</title>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --gray-700: #444;
+    --gray-500: #777;
+    --gray-200: #e8e8e8;
+    --gray-100: #f5f5f5;
+    --white: #fff;
+    --accent: #1a56db;
+    --accent-light: #eff4ff;
+    --green: #057a55;
+    --green-light: #f0fdf4;
+    --yellow: #b45309;
+    --yellow-light: #fffbeb;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--white); color: var(--black); font-size: 14px; line-height: 1.6; }
+
+  .header { background: var(--black); color: var(--white); padding: 40px 48px; }
+  .header .badge { display: inline-block; background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+  .header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .header .sub { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 48px; }
+  .section { margin-bottom: 52px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--gray-500); text-transform: uppercase; margin-bottom: 8px; }
+  .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .section-desc { font-size: 13px; color: var(--gray-700); margin-bottom: 24px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px; }
+  th { background: var(--gray-100); text-align: left; padding: 10px 14px; font-weight: 700; font-size: 11.5px; color: var(--gray-700); border-bottom: 1px solid var(--gray-200); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); }
+  tr:last-child td { border-bottom: none; }
+  .total-row td { font-weight: 800; background: var(--gray-100); font-size: 14px; }
+
+  .scenario-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .scenario-card { border-radius: var(--radius); padding: 24px; border: 2px solid var(--gray-200); }
+  .scenario-card.active { border-color: var(--black); }
+  .scenario-card .s-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 12px; margin-bottom: 12px; }
+  .s-tag.con { background: var(--gray-100); color: var(--gray-700); }
+  .s-tag.mid { background: var(--accent-light); color: var(--accent); }
+  .s-tag.opt { background: var(--green-light); color: var(--green); }
+  .scenario-card .s-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .scenario-card .s-students { font-size: 12px; color: var(--gray-500); margin-bottom: 16px; }
+  .scenario-card .s-metrics { display: flex; flex-direction: column; gap: 8px; }
+  .s-metric { display: flex; justify-content: space-between; align-items: center; }
+  .s-metric .label { font-size: 11.5px; color: var(--gray-700); }
+  .s-metric .val { font-size: 13px; font-weight: 700; }
+
+  .bar-chart { margin-bottom: 32px; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-label { width: 80px; font-size: 12px; color: var(--gray-700); text-align: right; flex-shrink: 0; }
+  .bar-wrap { flex: 1; background: var(--gray-100); border-radius: 4px; height: 28px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; font-size: 11.5px; font-weight: 700; color: var(--white); transition: width 0.3s; }
+  .bar-fill.con { background: #94a3b8; }
+  .bar-fill.mid { background: var(--accent); }
+  .bar-fill.opt { background: var(--green); }
+
+  .ltv-box { background: var(--black); color: var(--white); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 32px; }
+  .ltv-box h3 { font-size: 15px; font-weight: 800; margin-bottom: 20px; }
+  .ltv-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .ltv-item .l-label { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+  .ltv-item .l-val { font-size: 16px; font-weight: 800; }
+  .ltv-item .l-sub { font-size: 10.5px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .ltv-total { border-top: 1px solid rgba(255,255,255,0.15); margin-top: 20px; padding-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .ltv-total .t-label { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .ltv-total .t-val { font-size: 22px; font-weight: 800; }
+
+  .monthly-table th, .monthly-table td { text-align: right; }
+  .monthly-table th:first-child, .monthly-table td:first-child { text-align: left; }
+  .monthly-table .highlight { color: var(--accent); font-weight: 700; }
+  .monthly-table .green { color: var(--green); font-weight: 700; }
+
+  .assumption-box { background: var(--gray-100); border-radius: var(--radius); padding: 20px 24px; font-size: 12.5px; color: var(--gray-700); line-height: 1.8; }
+  .assumption-box strong { color: var(--black); }
+
+  .divider { border: none; border-top: 1px solid var(--gray-200); margin: 40px 0; }
+
+  @media (max-width: 640px) {
+    .header, .container { padding-left: 20px; padding-right: 20px; }
+    .scenario-grid, .ltv-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">REVENUE MODEL · 2026</span>
+  <h1>수익 모델 시뮬레이션</h1>
+  <p class="sub">소프트랜드코리아 — 시나리오별 손익 분석 및 LTV 계산</p>
+</div>
+
+<div class="container">
+
+  <!-- LTV -->
+  <div class="section">
+    <div class="section-label">UNIT ECONOMICS</div>
+    <div class="section-title">학생 1인 LTV (Life Time Value)</div>
+    <div class="section-desc">재학 기간 2년 기준, 4가지 수익원 합산</div>
+
+    <div class="ltv-box">
+      <h3>LTV 구성 항목</h3>
+      <div class="ltv-grid">
+        <div class="ltv-item">
+          <div class="l-label">초기 정착 패키지</div>
+          <div class="l-val">80만원</div>
+          <div class="l-sub">에이전시 지급 · 일회성</div>
+        </div>
+        <div class="ltv-item">
+          <div class="l-label">케어 구독 24개월</div>
+          <div class="l-val">96만원</div>
+          <div class="l-sub">월 4만원 × 24개월</div>
+        </div>
+        <div class="ltv-item">
+          <div class="l-label">비자 연장 대행 2회</div>
+          <div class="l-val">20만원</div>
+          <div class="l-sub">10만원 × 2회</div>
+        </div>
+        <div class="ltv-item">
+          <div class="l-label">취업비자 전환</div>
+          <div class="l-val">15만원</div>
+          <div class="l-sub">50만원 × 전환율 30%</div>
+        </div>
+        <div class="ltv-item">
+          <div class="l-label">기타 부가서비스</div>
+          <div class="l-val">~10만원</div>
+          <div class="l-sub">숙소·법무 등 추정</div>
+        </div>
+      </div>
+      <div class="ltv-total">
+        <div class="t-label">학생 1인 총 LTV (2년)</div>
+        <div class="t-val">약 221만원</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 시나리오 -->
+  <div class="section">
+    <div class="section-label">SCENARIO ANALYSIS</div>
+    <div class="section-title">시나리오별 연간 수익 분석</div>
+    <div class="section-desc">에이전시 파트너십 1~2곳 기준. 월 신규 유입 학생 수에 따른 분기별 수익 성장 추이.</div>
+
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <span class="s-tag con">보수적</span>
+        <div class="s-title">Scenario A</div>
+        <div class="s-students">월 신규 10명 / 연 120명</div>
+        <div class="s-metrics">
+          <div class="s-metric"><span class="label">월 정착 패키지 수익</span><span class="val">800만원</span></div>
+          <div class="s-metric"><span class="label">연 누적 구독 수익</span><span class="val">+2,880만원</span></div>
+          <div class="s-metric"><span class="label">연 총 수익 (1년차)</span><span class="val">약 1.2억원</span></div>
+          <div class="s-metric"><span class="label">손익분기 (인건비 月83)</span><span class="val" style="color:var(--green)">1개월</span></div>
+        </div>
+      </div>
+      <div class="scenario-card active">
+        <span class="s-tag mid">중간</span>
+        <div class="s-title">Scenario B</div>
+        <div class="s-students">월 신규 20명 / 연 240명</div>
+        <div class="s-metrics">
+          <div class="s-metric"><span class="label">월 정착 패키지 수익</span><span class="val">1,600만원</span></div>
+          <div class="s-metric"><span class="label">연 누적 구독 수익</span><span class="val">+5,760만원</span></div>
+          <div class="s-metric"><span class="label">연 총 수익 (1년차)</span><span class="val">약 2.5억원</span></div>
+          <div class="s-metric"><span class="label">손익분기 (인건비 月165)</span><span class="val" style="color:var(--accent)">1개월</span></div>
+        </div>
+      </div>
+      <div class="scenario-card">
+        <span class="s-tag opt">낙관</span>
+        <div class="s-title">Scenario C</div>
+        <div class="s-students">월 신규 50명 / 연 600명</div>
+        <div class="s-metrics">
+          <div class="s-metric"><span class="label">월 정착 패키지 수익</span><span class="val">4,000만원</span></div>
+          <div class="s-metric"><span class="label">연 누적 구독 수익</span><span class="val">+1.44억원</span></div>
+          <div class="s-metric"><span class="label">연 총 수익 (1년차)</span><span class="val">약 6.2억원</span></div>
+          <div class="s-metric"><span class="label">파트너 에이전시 필요</span><span class="val">3~5곳</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 바 차트 -->
+    <div class="section-label" style="margin-bottom:14px;">연 1년차 총 수익 비교</div>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">Scenario A</div>
+        <div class="bar-wrap"><div class="bar-fill con" style="width:20%">1.2억</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Scenario B</div>
+        <div class="bar-wrap"><div class="bar-fill mid" style="width:40%">2.5억</div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Scenario C</div>
+        <div class="bar-wrap"><div class="bar-fill opt" style="width:100%">6.2억</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 월별 누적 수익 (Scenario B 기준) -->
+  <div class="section">
+    <div class="section-label">MONTHLY PROJECTION · SCENARIO B</div>
+    <div class="section-title">월별 수익 추이 (Scenario B 기준)</div>
+    <div class="section-desc">월 신규 20명, 정착 패키지 80만원 + 구독 4만원/월. 누적 구독 수익은 기존 학생이 쌓이면서 매월 증가.</div>
+
+    <table class="monthly-table">
+      <thead>
+        <tr>
+          <th>월차</th>
+          <th>신규 학생</th>
+          <th>정착 패키지</th>
+          <th>누적 구독 학생</th>
+          <th>구독 수익</th>
+          <th class="highlight">월 합계</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1개월</td><td>20명</td><td>1,600만원</td><td>20명</td><td>80만원</td><td class="highlight">1,680만원</td><td>파일럿 시작</td></tr>
+        <tr><td>2개월</td><td>20명</td><td>1,600만원</td><td>40명</td><td>160만원</td><td class="highlight">1,760만원</td><td></td></tr>
+        <tr><td>3개월</td><td>20명</td><td>1,600만원</td><td>60명</td><td>240만원</td><td class="highlight">1,840만원</td><td>3개월차 검토</td></tr>
+        <tr><td>6개월</td><td>20명</td><td>1,600만원</td><td>120명</td><td>480만원</td><td class="highlight">2,080만원</td><td>에이전시 2곳 확대</td></tr>
+        <tr><td>12개월</td><td>20명</td><td>1,600만원</td><td>240명</td><td>960만원</td><td class="highlight green">2,560만원</td><td>연간 누적</td></tr>
+        <tr><td>24개월</td><td>20명</td><td>1,600만원</td><td>480명</td><td>1,920만원</td><td class="highlight green">3,520만원</td><td>구독 수익 안정기</td></tr>
+      </tbody>
+    </table>
+
+    <div class="assumption-box">
+      <strong>가정 조건:</strong><br>
+      · 정착 패키지: 80만원/인 (에이전시 지급)<br>
+      · 케어 구독: 4만원/월 (학부모 납부, 정착 완료 후 전환 가정)<br>
+      · 구독 전환율: 80% (정착 패키지 완료 학생 중 구독 가입)<br>
+      · 이탈률: 월 2% (학업 중단, 귀국 등)<br>
+      · 비자 연장·취업비자 수익은 별도 (위 표에 미포함)<br>
+      · 인건비: 시급 1.1만원 × 동행 시간 (10명: 月 83만원 / 20명: 月 165만원)
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 비용 구조 -->
+  <div class="section">
+    <div class="section-label">COST STRUCTURE</div>
+    <div class="section-title">예상 운영 비용 (Scenario B 기준)</div>
+
+    <table>
+      <thead><tr><th>항목</th><th>월 비용 (초기)</th><th>월 비용 (6개월 후)</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>동행 파트타임 인건비</td><td>83만원</td><td>165만원</td><td>시급 1.1만원 × 75h/150h (10명/20명)</td></tr>
+        <tr><td>교통비 (동행 서비스)</td><td>50만원</td><td>80만원</td><td>출입국관리소, 은행 등 이동</td></tr>
+        <tr><td>행정사 협력 수수료</td><td>50만원</td><td>100만원</td><td>비자 연장 케이스별 지급</td></tr>
+        <tr><td>시스템·통신 (리포트 발송 등)</td><td>20만원</td><td>30만원</td><td>Zalo, 이메일 자동화</td></tr>
+        <tr><td>기타 (보험·예비비)</td><td>50만원</td><td>80만원</td><td></td></tr>
+        <tr class="total-row"><td>월 총 비용</td><td>233만원</td><td>425만원</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead><tr><th>시점</th><th>월 수익</th><th>월 비용</th><th>월 영업이익</th><th>영업이익률</th></tr></thead>
+      <tbody>
+        <tr><td>1개월</td><td>1,680만원</td><td>233만원</td><td>1,447만원</td><td>86%</td></tr>
+        <tr><td>6개월</td><td>2,080만원</td><td>425만원</td><td>1,655만원</td><td>80%</td></tr>
+        <tr><td>12개월</td><td>2,560만원</td><td>480만원</td><td>2,080만원</td><td>81%</td></tr>
+        <tr><td>24개월</td><td>3,520만원</td><td>600만원</td><td>2,920만원</td><td>83%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 스케일업 -->
+  <div class="section">
+    <div class="section-label">SCALE-UP ROADMAP</div>
+    <div class="section-title">수익 성장 로드맵</div>
+
+    <table>
+      <thead><tr><th>단계</th><th>시기</th><th>파트너 에이전시</th><th>월 신규 학생</th><th>월 수익 (정착)</th><th>누적 구독 수익</th></tr></thead>
+      <tbody>
+        <tr><td>Phase 1 — 파일럿</td><td>0~3개월</td><td>1곳 (Zila)</td><td>10명</td><td>800만원</td><td>증가 중</td></tr>
+        <tr><td>Phase 2 — 확대</td><td>3~6개월</td><td>2곳 (Zila + Alpha)</td><td>20명</td><td>1,600만원</td><td>480만원</td></tr>
+        <tr><td>Phase 3 — 스케일업</td><td>6~12개월</td><td>3~5곳</td><td>40~50명</td><td>3,200~4,000만원</td><td>960~1,200만원</td></tr>
+        <tr><td>Phase 4 — 플랫폼화</td><td>12개월~</td><td>5곳+</td><td>50명+</td><td>4,000만원+</td><td>구독 수익 주력화</td></tr>
+      </tbody>
+    </table>
+
+    <div class="assumption-box">
+      <strong>스케일업 핵심 지표:</strong><br>
+      · 월 30명 돌파 시 → 전담 코디네이터 2인 체제 전환<br>
+      · 월 50명 돌파 시 → 학생 전용 숙소 계약 운영 검토 (임대 마진 추가 수익원)<br>
+      · 취업비자 전환 성공 사례 10건 이상 시 → 취업 연계 서비스 독립 상품화
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

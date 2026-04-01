@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소프트랜드코리아 — 서비스 패키지 명세서</title>
+<style>
+  :root {
+    --black: #0a0a0a;
+    --gray-900: #111;
+    --gray-700: #444;
+    --gray-500: #777;
+    --gray-300: #ccc;
+    --gray-200: #e8e8e8;
+    --gray-100: #f5f5f5;
+    --white: #fff;
+    --accent: #1a56db;
+    --accent-light: #eff4ff;
+    --green: #057a55;
+    --green-light: #f0fdf4;
+    --orange: #b45309;
+    --orange-light: #fffbeb;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--white); color: var(--black); font-size: 14px; line-height: 1.6; }
+
+  .header { border-bottom: 1px solid var(--gray-200); padding: 32px 48px 28px; }
+  .header .badge { display: inline-block; background: var(--gray-100); color: var(--gray-700); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+  .header h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .header .sub { font-size: 13px; color: var(--gray-500); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 48px; }
+
+  .pkg-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .pkg-title-group { display: flex; align-items: center; gap: 12px; }
+  .pkg-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; flex-shrink: 0; }
+  .pkg-num.black { background: var(--black); color: var(--white); }
+  .pkg-num.blue { background: var(--accent); color: var(--white); }
+  .pkg-num.green { background: var(--green); color: var(--white); }
+  .pkg-num.orange { background: var(--orange); color: var(--white); }
+  .pkg-name { font-size: 18px; font-weight: 800; }
+  .pkg-payer { font-size: 11px; color: var(--gray-500); }
+  .pkg-price { text-align: right; }
+  .pkg-price .amount { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .pkg-price .per { font-size: 11px; color: var(--gray-500); }
+
+  .pkg-section { border: 1.5px solid var(--gray-200); border-radius: var(--radius); margin-bottom: 40px; overflow: hidden; }
+  .pkg-section-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-200); background: var(--gray-100); }
+
+  .item-list { padding: 0 24px; }
+  .item-row { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--gray-200); }
+  .item-row:last-child { border-bottom: none; }
+  .item-icon { font-size: 18px; flex-shrink: 0; width: 28px; text-align: center; margin-top: 2px; }
+  .item-body { flex: 1; }
+  .item-title { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+  .item-desc { font-size: 12.5px; color: var(--gray-700); line-height: 1.6; }
+  .item-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 12px; margin-top: 5px; }
+  .item-tag.key { background: var(--black); color: var(--white); }
+  .item-tag.new { background: var(--accent-light); color: var(--accent); }
+
+  .timeline { position: relative; padding: 8px 0 8px 24px; margin: 0 24px 24px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--gray-200); border-radius: 2px; }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item::before { content: ''; position: absolute; left: -28px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--black); }
+  .tl-item .tl-day { font-size: 10px; font-weight: 700; color: var(--gray-500); letter-spacing: 0.06em; margin-bottom: 3px; }
+  .tl-item .tl-title { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .tl-item .tl-desc { font-size: 12px; color: var(--gray-700); }
+
+  .summary-box { background: var(--black); color: var(--white); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 40px; }
+  .summary-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 20px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .summary-item .s-label { font-size: 10px; color: rgba(255,255,255,0.5); margin-bottom: 4px; letter-spacing: 0.06em; }
+  .summary-item .s-val { font-size: 18px; font-weight: 800; }
+  .summary-item .s-sub { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  .add-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .add-table th { background: var(--gray-100); text-align: left; padding: 10px 16px; font-weight: 700; font-size: 11.5px; color: var(--gray-700); border-bottom: 1px solid var(--gray-200); }
+  .add-table td { padding: 12px 16px; border-bottom: 1px solid var(--gray-200); }
+  .add-table tr:last-child td { border-bottom: none; }
+
+  .note { background: var(--orange-light); border-left: 3px solid var(--orange); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 20px; font-size: 12.5px; color: var(--gray-700); line-height: 1.6; }
+  .note strong { color: var(--orange); }
+
+  @media (max-width: 640px) {
+    .header, .container { padding-left: 20px; padding-right: 20px; }
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .pkg-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span class="badge">SERVICE SPECIFICATION · 2026</span>
+  <h1>서비스 패키지 명세서</h1>
+  <p class="sub">소프트랜드코리아 — 베트남 유학생 한국 현지 케어 서비스 전체 구성</p>
+</div>
+
+<div class="container">
+
+  <!-- LTV 요약 -->
+  <div class="summary-box">
+    <h3>학생 1인 LTV 요약</h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="s-label">초기 정착 패키지</div>
+        <div class="s-val">80만원</div>
+        <div class="s-sub">일회성 · 에이전시 지급</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">케어 구독 (24개월)</div>
+        <div class="s-val">96만원</div>
+        <div class="s-sub">월 4만원 × 2년</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">비자 연장 대행</div>
+        <div class="s-val">20만원</div>
+        <div class="s-sub">연 1회 × 2회</div>
+      </div>
+      <div class="summary-item">
+        <div class="s-label">취업비자 전환</div>
+        <div class="s-val">15만원</div>
+        <div class="s-sub">전환율 30% 적용</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package 1 -->
+  <div class="pkg-section">
+    <div class="pkg-section-header">
+      <div class="pkg-header">
+        <div class="pkg-title-group">
+          <div class="pkg-num black">1</div>
+          <div>
+            <div class="pkg-name">초기 정착 패키지</div>
+            <div class="pkg-payer">지급 주체: 베트남 에이전시 (학생 수수료에 포함)</div>
+          </div>
+        </div>
+        <div class="pkg-price">
+          <div class="amount">80만원</div>
+          <div class="per">학생 1인 · 입국 시 일회성</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note"><strong>운영 원칙:</strong> 학생 입국일로부터 30일 이내 모든 행정 처리를 완료합니다. ARC 발급 전 공백기(약 30일)는 학생이 가장 취약한 시기로, 이 기간에 은행·통신·주거 문제를 모두 해결합니다.</div>
+
+    <div style="padding: 0 24px 8px; font-size: 11px; font-weight: 700; color: var(--gray-500); letter-spacing: 0.08em;">입국 후 30일 타임라인</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-day">입국 당일</div>
+        <div class="tl-title">공항 픽업 + 숙소 이동</div>
+        <div class="tl-desc">인천/김포공항 픽업, 기숙사 또는 계약 숙소 이동 동행</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D+1~3</div>
+        <div class="tl-title">선불 유심 개통 + 생활 오리엔테이션</div>
+        <div class="tl-desc">임시 통신 수단 확보, 근처 편의시설·교통 안내, 건강보험 가입 안내</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D+7 이내</div>
+        <div class="tl-title">ARC 신청 동행</div>
+        <div class="tl-desc">출입국관리소 예약·방문 동행, 서류 준비 지원, 통역 지원</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D+14 이내</div>
+        <div class="tl-title">체류지 변경신고 + 은행 계좌 개설</div>
+        <div class="tl-desc">의무 체류지 신고 처리, 은행 방문 동행 (ARC 발급 전 가능한 방법 활용)</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">ARC 발급 후</div>
+        <div class="tl-title">정식 휴대폰 개통</div>
+        <div class="tl-desc">통신사 방문 동행, 본인 명의 개통 처리</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-day">D+30</div>
+        <div class="tl-title">정착 완료 확인 + 학부모 1차 리포트</div>
+        <div class="tl-desc">정착 상태 체크, 베트남어 리포트 학부모 발송, 케어 구독 전환 안내</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package 2 -->
+  <div class="pkg-section">
+    <div class="pkg-section-header">
+      <div class="pkg-header">
+        <div class="pkg-title-group">
+          <div class="pkg-num blue">2</div>
+          <div>
+            <div class="pkg-name">월정액 케어 구독</div>
+            <div class="pkg-payer">지급 주체: 학부모 직접 납부 (소프트랜드코리아로)</div>
+          </div>
+        </div>
+        <div class="pkg-price">
+          <div class="amount">4만원/월</div>
+          <div class="per">재학 기간 전체 · 학부모 직납</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-icon">📊</div>
+        <div class="item-body">
+          <div class="item-title">월간 생활 리포트 (베트남어)</div>
+          <div class="item-desc">매월 학생의 출결·건강·생활 상태를 정리하여 학부모에게 베트남어로 발송. 에이전시는 보내고 끝이지만 우리는 계속 연락합니다.</div>
+          <span class="item-tag key">핵심 서비스</span>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">🛂</div>
+        <div class="item-body">
+          <div class="item-title">비자 만료 알림 + 연장 사전 안내</div>
+          <div class="item-desc">비자 만료 4개월 전 자동 알림. 연장 서류 체크리스트 제공. 출석률 70% 미달 위기 학생 사전 경고.</div>
+          <span class="item-tag key">불법체류 방지</span>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">🏥</div>
+        <div class="item-body">
+          <div class="item-title">건강보험 납부 관리</div>
+          <div class="item-desc">6개월 이상 체류 시 자동 부과되는 건강보험료 납부 현황 확인 및 미납 알림. 미납 시 비자 연장 거부 사전 방지.</div>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">🚨</div>
+        <div class="item-body">
+          <div class="item-title">긴급 상황 24시간 대응</div>
+          <div class="item-desc">사고, 질병, 분쟁, 학사 문제 등 긴급 상황 발생 시 한국 현지에서 즉시 대응. 베트남어 통화 가능 코디네이터 배정.</div>
+          <span class="item-tag key">핵심 서비스</span>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">💬</div>
+        <div class="item-body">
+          <div class="item-title">분기별 학부모 화상 상담</div>
+          <div class="item-desc">연 4회 (분기 1회) 학부모와 베트남어 화상 통화. 자녀의 학업·생활·진로 상황 공유. 학부모 만족도 핵심 지표.</div>
+          <span class="item-tag new">차별화</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package 3 -->
+  <div class="pkg-section">
+    <div class="pkg-section-header">
+      <div class="pkg-header">
+        <div class="pkg-title-group">
+          <div class="pkg-num green">3</div>
+          <div>
+            <div class="pkg-name">비자 연장 대행</div>
+            <div class="pkg-payer">지급 주체: 학생·학부모 (필요 시 신청)</div>
+          </div>
+        </div>
+        <div class="pkg-price">
+          <div class="amount">10만원/회</div>
+          <div class="per">연 1~2회 예상</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-icon">📋</div>
+        <div class="item-body">
+          <div class="item-title">비자 연장 서류 전체 준비 대행</div>
+          <div class="item-desc">재학증명서, 성적증명서, 재정서류 등 연장에 필요한 서류 일체를 학생 대신 준비. 출입국관리소 제출 대행.</div>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">🏢</div>
+        <div class="item-body">
+          <div class="item-title">출입국관리소 방문 동행 (필요 시)</div>
+          <div class="item-desc">한국어 장벽으로 혼자 처리 어려운 경우 동행. 통역 지원 및 창구 처리 지원.</div>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">⚠️</div>
+        <div class="item-body">
+          <div class="item-title">출석률 위기 사전 관리</div>
+          <div class="item-desc">연장 거부 기준인 출석률 70% 미달 위기 학생 사전 감지 및 학부모 통보. D-4 불법체류 전환 최대 방어선.</div>
+          <span class="item-tag key">불법체류 방지</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Package 4 -->
+  <div class="pkg-section">
+    <div class="pkg-section-header">
+      <div class="pkg-header">
+        <div class="pkg-title-group">
+          <div class="pkg-num orange">4</div>
+          <div>
+            <div class="pkg-name">취업비자 전환 컨설팅</div>
+            <div class="pkg-payer">지급 주체: 학생 (졸업 후)</div>
+          </div>
+        </div>
+        <div class="pkg-price">
+          <div class="amount">50만원/건</div>
+          <div class="per">졸업 후 취업 희망자</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note"><strong>시장 근거:</strong> 현재 한국 대학 졸업 베트남 학생의 E-7 취업비자 전환율은 10%에 불과합니다. 90%는 합법 취업 경로가 없어 귀국하거나 불법체류로 전락합니다. 이 공백을 구조화된 컨설팅으로 공략합니다.</div>
+
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-icon">🗺️</div>
+        <div class="item-body">
+          <div class="item-title">입학 전 취업 로드맵 설계</div>
+          <div class="item-desc">입학 시점부터 졸업 후 E-7 전환까지 역순 설계. 전공 선택, 인턴십 시기, TOPIK 목표 등 전략적 경로 제시.</div>
+          <span class="item-tag new">입학 시 제공</span>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">💼</div>
+        <div class="item-body">
+          <div class="item-title">취업처 연계 + 지원 대행</div>
+          <div class="item-desc">E-7 발급 가능한 한국 기업 DB 보유 목표. 이력서 작성, 면접 준비 지원. 취업 성사 후 E-7 전환 서류 처리.</div>
+        </div>
+      </div>
+      <div class="item-row">
+        <div class="item-icon">📝</div>
+        <div class="item-body">
+          <div class="item-title">D-10 → E-7 비자 전환 서류 대행</div>
+          <div class="item-desc">구직비자(D-10) 보유자의 전문직비자(E-7) 전환 서류 전체 대행. 행정사 협력 처리.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 부가 서비스 -->
+  <h3 style="font-size:16px; font-weight:800; margin-bottom:16px;">기타 부가 서비스</h3>
+  <table class="add-table">
+    <thead><tr><th>서비스</th><th>단가</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>숙소 알선 + 계약 동행</td><td>협의</td><td>에이전시 미포함 학생 대상 — 기숙사 미배정 시 파트너 숙소 연결 및 임대차 계약 동행</td></tr>
+      <tr><td>긴급 법무 연계</td><td>협의</td><td>분쟁, 임금체불, 사고 등 법적 문제 발생 시 파트너 법무사/변호사 연결</td></tr>
+      <tr><td>건강보험료 체납 정리</td><td>5만원/건</td><td>미납 누적 건강보험료 납부 계획 수립 및 처리 지원</td></tr>
+      <tr><td>한국어 집중 지원</td><td>별도</td><td>학업 위기 학생 대상 추가 한국어 학습 연계 (파트너 교육기관)</td></tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>
