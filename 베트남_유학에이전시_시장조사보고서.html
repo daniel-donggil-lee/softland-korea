@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>베트남 한국 유학 에이전시 시장 종합 조사 보고서 | 소프트랜드코리아</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #0057b8;
+    --accent-light: #e8f0fc;
+    --success: #0a7c59;
+    --warning: #c05c00;
+    --danger: #c0392b;
+    --gray-100: #f7f8fa;
+    --gray-200: #e9ecef;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --white: #ffffff;
+    --border: #dee2e6;
+    --radius: 8px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+    background: var(--gray-100);
+    color: var(--primary);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .page-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 40px 0 32px;
+    text-align: center;
+  }
+  .page-header .label {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .page-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .page-header .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .toc-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .toc-bar .container {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .toc-bar a {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .toc-bar a:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+  .section {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 24px auto;
+    max-width: 960px;
+    box-shadow: var(--shadow);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .section-num {
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 20px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 14px 0 6px;
+  }
+  p { margin-bottom: 10px; color: var(--gray-800); }
+  ul, ol { padding-left: 18px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; color: var(--gray-800); }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--gray-100);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .stat-card .num {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    line-height: 1.2;
+  }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--gray-600);
+    font-weight: 600;
+    margin-top: 4px;
+    display: block;
+  }
+  .stat-card .sub {
+    font-size: 11px;
+    color: var(--gray-600);
+    margin-top: 2px;
+    display: block;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    vertical-align: middle;
+  }
+  .badge-blue { background: var(--accent-light); color: var(--accent); }
+  .badge-green { background: #e6f9f2; color: var(--success); }
+  .badge-orange { background: #fff3e8; color: var(--warning); }
+  .badge-red { background: #fdecea; color: var(--danger); }
+  .badge-gray { background: var(--gray-200); color: var(--gray-600); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin: 16px 0;
+  }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+  }
+  tbody tr:nth-child(even) { background: var(--gray-100); }
+  tbody tr:hover { background: var(--accent-light); }
+  tbody td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .note-box {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .warn-box {
+    background: #fff3e8;
+    border-left: 4px solid var(--warning);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .danger-box {
+    background: #fdecea;
+    border-left: 4px solid var(--danger);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .insight-box {
+    background: linear-gradient(135deg, #0057b8 0%, #1a1a2e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin: 20px 0;
+  }
+  .insight-box h3 {
+    color: #fff;
+    border-left-color: rgba(255,255,255,0.5);
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  .insight-box li { color: rgba(255,255,255,0.9); }
+  .trend-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .trend-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .trend-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+  .trend-year { width: 40px; font-weight: 700; color: var(--gray-600); font-size: 11px; }
+  .trend-val { width: 80px; font-weight: 700; color: var(--accent); text-align: right; font-size: 12px; }
+  .channel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .channel-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .channel-card .platform {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+  .channel-card .name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .channel-card .meta {
+    font-size: 11px;
+    color: var(--gray-600);
+  }
+  .gap-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .gap-card {
+    background: #fdecea;
+    border: 1px solid #f5c6c6;
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .gap-card .icon { font-size: 18px; margin-bottom: 6px; }
+  .gap-card .title { font-size: 13px; font-weight: 700; color: var(--danger); margin-bottom: 4px; }
+  .gap-card .desc { font-size: 12px; color: var(--gray-800); }
+  .opp-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .opp-card {
+    background: #e6f9f2;
+    border: 1px solid #a8e0cb;
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .opp-card .num-badge {
+    display: inline-block;
+    background: var(--success);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .opp-card .title { font-size: 13px; font-weight: 700; color: var(--success); margin-bottom: 4px; }
+  .opp-card .desc { font-size: 12px; color: var(--gray-800); }
+  .footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: var(--gray-600);
+    font-size: 12px;
+  }
+  @media (max-width: 600px) {
+    .section { padding: 20px 16px; margin: 16px 12px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .gap-list, .opp-list { grid-template-columns: 1fr; }
+    .toc-bar .container { gap: 4px; }
+    table { font-size: 11px; }
+    thead th, tbody td { padding: 8px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="container">
+    <div class="label">MARKET RESEARCH · 2026.04</div>
+    <h1>베트남 한국 유학 에이전시<br>시장 종합 조사 보고서</h1>
+    <div class="subtitle">소프트랜드코리아(Softland Korea) 경쟁 환경 분석 및 차별화 전략 수립용</div>
+  </div>
+</div>
+
+<nav class="toc-bar">
+  <div class="container">
+    <a href="#s1">1. 시장 개요</a>
+    <a href="#s2">2. 에이전시 비교표</a>
+    <a href="#s3">3. 수수료 구조</a>
+    <a href="#s4">4. 커뮤니티·채널</a>
+    <a href="#s5">5. 서비스 분석</a>
+    <a href="#s6">6. 시장 공백</a>
+  </div>
+</nav>
+
+<!-- ============================
+     SECTION 1: 시장 개요
+============================= -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">베트남→한국 유학 시장 개요</div>
+  </div>
+
+  <h3>1-1. 핵심 통계 (2025년 최신 기준)</h3>
+  <div class="stat-grid">
+    <div class="stat-card">
+      <span class="num">10.7만</span>
+      <span class="label">한국 내 베트남 유학생</span>
+      <span class="sub">2025년 8월 기준 (법무부)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">35%</span>
+      <span class="label">전체 외국인 유학생 비중</span>
+      <span class="sub">중국 추월, 1위 등극</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">25.3만</span>
+      <span class="label">한국 전체 외국인 유학생</span>
+      <span class="sub">2025년 교육부 집계 (등록 기준)</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">30만</span>
+      <span class="label">한국 Study Korea 목표</span>
+      <span class="sub">2027년 목표 → 2025년 조기 달성</span>
+    </div>
+    <div class="stat-card">
+      <span class="num">80%</span>
+      <span class="label">브로커 경유 비율</span>
+      <span class="sub">불법·비공식 브로커 의존 (서울경제)</span>
+    </span>
+    </div>
+    <div class="stat-card">
+      <span class="num">2,500+</span>
+      <span class="label">베트남 유학 컨설팅사</span>
+      <span class="sub">베트남 MOET 추정치</span>
+    </div>
+  </div>
+
+  <h3>1-2. 연도별 증가 추이 (한국 내 베트남 유학생)</h3>
+  <div style="background:var(--gray-100); border-radius:var(--radius); padding:16px 20px; margin:12px 0;">
+    <div class="trend-row">
+      <span class="trend-year">2018</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:22%"></div></div>
+      <span class="trend-val">약 27,000명</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-year">2020</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:28%"></div></div>
+      <span class="trend-val">약 34,000명</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-year">2022</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:43%"></div></div>
+      <span class="trend-val">약 52,000명</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-year">2023</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:55%"></div></div>
+      <span class="trend-val">약 66,000명</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-year">2024</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:72%"></div></div>
+      <span class="trend-val">약 87,000명</span>
+    </div>
+    <div class="trend-row">
+      <span class="trend-year">2025</span>
+      <div class="trend-bar"><div class="trend-fill" style="width:100%"></div></div>
+      <span class="trend-val">107,807명</span>
+    </div>
+    <p style="font-size:11px;color:var(--gray-600);margin-top:8px;">※ 2025년 8월 법무부 체류 외국인 기준. 2022~2025년 사이 약 2배 성장.</p>
+  </div>
+
+  <h3>1-3. 전공별·학위별 분포 (전체 외국인 유학생 기준, 2025년)</h3>
+  <table>
+    <thead>
+      <tr><th>구분</th><th>인원</th><th>비율</th><th>비고</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>학위과정 (전체)</td><td>179,040명</td><td>70.7%</td><td>학부+대학원</td></tr>
+      <tr><td>&nbsp;&nbsp;└ 학부 인문사회계열</td><td>61,929명</td><td>(학부의 66.2%)</td><td>베트남 학생 집중 전공</td></tr>
+      <tr><td>&nbsp;&nbsp;└ 학부 공학계열</td><td>15,849명</td><td>(학부의 16.9%)</td><td>이공계 유치 정책 강화</td></tr>
+      <tr><td>&nbsp;&nbsp;└ 학부 예체능</td><td>10,276명</td><td>(학부의 11.0%)</td><td>K-Pop 영향</td></tr>
+      <tr><td>어학연수 (D-4)</td><td>59,215명</td><td>23.4%</td><td>한국어 과정 중심</td></tr>
+      <tr><td>기타 연수</td><td>14,260명</td><td>5.9%</td><td>교환학생 등</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note-box">
+    <strong>주목:</strong> 베트남 유학생은 인문사회계열(한국어·경영·관광 등) 학부 비중이 압도적으로 높으며, 한국어 교육 → 학부 진학 → 취업 비자 전환을 목표로 하는 '취업 유학' 패턴이 강합니다.
+  </div>
+
+  <h3>1-4. 주요 유입 지역</h3>
+  <p>베트남 내 에이전시 분포를 보면 <strong>하노이(북부)</strong>와 <strong>호치민(남부)</strong> 양축으로 나뉩니다. 두 도시 모두 대형 에이전시가 집중되어 있으며, 최근에는 중부 도시(다낭, 빈, 응에안, 하띤)에서도 학생 유입이 늘고 있습니다. 알파 등 일부 에이전시는 응에안·하띤·광트리 등 농촌 지역 지사까지 확장 중입니다.</p>
+
+  <h3>1-5. Study Korea 300K 정책 현황</h3>
+  <p>한국 교육부는 2023년 <strong>'Study Korea 300K Project'</strong>를 발표하며 2027년까지 외국인 유학생 30만 명 유치를 목표로 설정했습니다. 그러나 실제로는 2025년 8월 기준 법무부 체류 기준 30만 명을 2년 조기 달성했습니다.</p>
+  <ul>
+    <li>비수도권 유학생 비중 확대: 2024년 44.0% → 2025년 45.8%</li>
+    <li>이공계 유학생 비중 강화 정책 추진 중</li>
+    <li>K-MOOC 한국어 강좌: 2021년 105개 → 2025년 478개 확대</li>
+    <li>재외 한국교육원 통한 유학박람회 정기 개최 (하노이·호치민 연 1~2회)</li>
+  </ul>
+
+  <div class="warn-box">
+    <strong>정책의 그늘:</strong> 양적 목표 달성에 치중한 나머지 비자 브로커 단속·관리 시스템 부재, 대학별 에이전시 커미션 경쟁 과열, 유학생 불법 취업 증가라는 부작용이 심화되고 있습니다.
+  </div>
+</div>
+
+<!-- ============================
+     SECTION 2: 에이전시 비교표
+============================= -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">베트남 현지 주요 에이전시 리스트 (10개+)</div>
+  </div>
+
+  <div class="note-box" style="margin-bottom:16px;">
+    <strong>분류 기준:</strong> <span class="badge badge-green">합법 등록</span> = 베트남 교육훈련부(MOET) 공식 허가 법인 | <span class="badge badge-orange">미확인</span> = 등록 여부 미확인 | <span class="badge badge-red">브로커</span> = 개인·비공식 중개인
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%">#</th>
+        <th style="width:18%">에이전시명</th>
+        <th style="width:10%">소재지</th>
+        <th style="width:27%">주요 서비스</th>
+        <th style="width:20%">웹/SNS</th>
+        <th style="width:15%">상태·특이사항</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>Du Học Alpha</strong></td>
+        <td>하노이·호치민·다낭 외 5개 지사</td>
+        <td>한국 전문 유학 컨설팅, 한국어 교육, 대학 지원 대행, 장학금 안내</td>
+        <td>duhocalpha.vn<br>FB: DuHocAlphaHanoi</td>
+        <td><span class="badge badge-green">합법 등록</span><br>전국 최대 지사망</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Zila Education</strong></td>
+        <td>호치민·하노이</td>
+        <td>한국 유학 전문, 입학 지원, 비자 대행, 숙소 안내</td>
+        <td>zila.com.vn<br>FB: duhochanquocZila</td>
+        <td><span class="badge badge-green">합법 등록</span><br>남부 시장 강자</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Du Học MAP</strong></td>
+        <td>하노이 (북부 중심)</td>
+        <td>합격 후 수수료 청구 정책, 서울대·중앙대·건국대·충남대 제휴</td>
+        <td>tuvanduhocmap.com</td>
+        <td><span class="badge badge-green">합법 등록</span><br><strong>차별점: 선불 수수료 없음</strong></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Du Học K-Mark</strong></td>
+        <td>하노이</td>
+        <td>한국 유학 전문, 한국어 교육, 비자 컨설팅</td>
+        <td>duhochanquockmark.com</td>
+        <td><span class="badge badge-green">합법 등록</span><br>한국 문화 특화</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>Du Học Sunny</strong></td>
+        <td>하노이</td>
+        <td>비자 승인율 1위 표방, 빠른 서류 처리, 100% 투명 약속</td>
+        <td>duhocsunny.edu.vn</td>
+        <td><span class="badge badge-green">합법 등록</span><br>비자 전문화</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td><strong>Double H</strong></td>
+        <td>하노이</td>
+        <td>한국어 교육 연계, 비자 인터뷰 준비, 대학 입학 지원</td>
+        <td>duhocdoubleh.edu.vn</td>
+        <td><span class="badge badge-green">합법 등록</span><br>인터뷰 준비 특화</td>
+      </tr>
+      <tr>
+        <td>7</td>
+        <td><strong>EduTime (Hiast)</strong></td>
+        <td>호치민·하노이</td>
+        <td>한국 유학 컨설팅, 학교 선발, 비자, 생활 안내</td>
+        <td>duhocedutime.edu.vn<br>duhochiast.edu.vn</td>
+        <td><span class="badge badge-orange">미확인</span><br>남부 중형 업체</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td><strong>Korea School HR</strong></td>
+        <td>호치민</td>
+        <td>한국어 교육 + 유학 컨설팅 결합, 기업 취업 연계</td>
+        <td>koreaschoolhr.vn</td>
+        <td><span class="badge badge-green">합법 등록</span><br>취업 연계 시도</td>
+      </tr>
+      <tr>
+        <td>9</td>
+        <td><strong>Du Học HVC</strong></td>
+        <td>호치민</td>
+        <td>다국가 유학 컨설팅 (한국·일본·호주), 한국 비중 증가</td>
+        <td>hvcgroup.edu.vn</td>
+        <td><span class="badge badge-orange">미확인</span><br>다국가 병행</td>
+      </tr>
+      <tr>
+        <td>10</td>
+        <td><strong>Du Học Monday</strong></td>
+        <td>하노이·호치민</td>
+        <td>한국 전문 컨설팅, 상세 비용 안내, 비자 코칭</td>
+        <td>monday.edu.vn</td>
+        <td><span class="badge badge-green">합법 등록</span><br>콘텐츠 마케팅 강점</td>
+      </tr>
+      <tr>
+        <td>11</td>
+        <td><strong>JPSC Da Nang</strong></td>
+        <td>다낭 (중부)</td>
+        <td>한국 대학 입학 전문, 중부 지방 학생 특화</td>
+        <td>duhochandanang.edu.vn</td>
+        <td><span class="badge badge-orange">미확인</span><br>지방 특화</td>
+      </tr>
+      <tr>
+        <td>12</td>
+        <td><strong>Du Học LIKA</strong></td>
+        <td>호치민</td>
+        <td>저비용 유학 강조, 장학금 연계, 비자 지원</td>
+        <td>duhoclika.com</td>
+        <td><span class="badge badge-orange">미확인</span><br>저가 포지셔닝</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td><strong>ANT EDU</strong></td>
+        <td>전국</td>
+        <td>복수 국가 유학, 한국 강화</td>
+        <td>ant-edu.vn</td>
+        <td><span class="badge badge-orange">미확인</span><br>소형</td>
+      </tr>
+      <tr>
+        <td colspan="6" style="background:var(--gray-100); font-size:11px; color:var(--gray-600);">
+          ※ 규모 추정: Alpha·Zila·MAP이 3대 선두 그룹 | ※ ICEF 공식 인증 에이전시는 별도 확인 필요 (베트남 내 한국 유학 특화 ICEF 인증사 목록 미공개)
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============================
+     SECTION 3: 수수료 구조
+============================= -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">수수료 구조 분석</div>
+  </div>
+
+  <h3>3-1. 학생 부담 비용 (합법 에이전시 기준)</h3>
+  <table>
+    <thead>
+      <tr><th>항목</th><th>비용 범위</th><th>비고</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>에이전시 서비스 수수료</td><td>10,000,000 ~ 23,000,000 VND<br>(약 55~130만 원)</td><td>입학 지원·비자 대행 일괄</td></tr>
+      <tr><td>한국어 교육 (현지)</td><td>5,000,000 ~ 11,000,000 VND<br>(약 28~62만 원)</td><td>TOPIK 준비 과정</td></tr>
+      <tr><td>서류 번역·공증</td><td>150,000 ~ 400,000 VND/장<br>(약 8,000~22,000원)</td><td>베트남어→한국어 기준</td></tr>
+      <tr><td>신체검사</td><td>300,000 ~ 500,000 VND<br>(약 17,000~28,000원)</td><td>대사관 지정 병원</td></tr>
+      <tr><td>숙소 알선 수수료</td><td>별도 (추정: 1~3개월 임대료)</td><td>에이전시별 상이, 미확인</td></tr>
+      <tr><td><strong>합법 에이전시 통한 총 준비비용</strong></td><td><strong>약 7,000~9,000 USD<br>(약 950~1,200만 원)</strong></td><td>현지 준비금 + 초기 학비·생활비</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3-2. 불법 브로커와의 비용 비교</h3>
+  <div class="stat-grid" style="grid-template-columns: 1fr 1fr; gap:16px;">
+    <div class="stat-card" style="background:#e6f9f2; border-color:#a8e0cb;">
+      <span class="num" style="color:var(--success); font-size:20px;">$7,000~9,000</span>
+      <span class="label">합법 에이전시 경유 시</span>
+      <span class="sub">약 950~1,200만 원</span>
+    </div>
+    <div class="stat-card" style="background:#fdecea; border-color:#f5c6c6;">
+      <span class="num" style="color:var(--danger); font-size:20px;">$12,000~15,000</span>
+      <span class="label">불법 브로커 경유 시</span>
+      <span class="sub">약 1,600~2,000만 원 (2배 수준)</span>
+    </div>
+  </div>
+
+  <div class="danger-box">
+    <strong>핵심 문제:</strong> 불법 브로커는 서류 1건당 $1,000(약 130만 원) 수준의 수수료를 청구합니다. 총 비용이 합법 루트 대비 약 2배로, 학생들은 입국 전부터 평균 $5,000~6,000의 추가 부채를 집니다. 이 빚을 갚기 위해 학업을 포기하고 불법 취업으로 전환하는 악순환이 발생합니다.
+  </div>
+
+  <h3>3-3. 대학이 에이전시에 지급하는 커미션 구조</h3>
+  <p>한국 대학의 베트남 에이전시 커미션 지급에 관한 공식 통계는 공개되어 있지 않으나, 조사된 내용을 바탕으로 구조를 정리하면 다음과 같습니다.</p>
+  <table>
+    <thead>
+      <tr><th>항목</th><th>내용</th><th>상태</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>커미션 지급 관행</td><td>한국 대학(특히 지방 사립대)이 유학생 모집 에이전시에 등록금의 일부 또는 고정액 커미션 지급</td><td><span class="badge badge-orange">추정</span></td></tr>
+      <tr><td>커미션 수준</td><td>등록금의 10~20% 또는 학생당 $500~2,000 수준 (업계 통설)</td><td><span class="badge badge-orange">추정·미확인</span></td></tr>
+      <tr><td>'코드' 수수료</td><td>대학 공식 파트너 에이전시가 아닌 경우 코드(code)·초청장 발급비를 에이전시가 추가 부담 → 학생 전가</td><td><span class="badge badge-red">실제 관행 확인</span></td></tr>
+      <tr><td>비공개 관행</td><td>대학과 에이전시 간 계약 비공개가 원칙으로, 고커미션 대학 우선 추천 유인 존재</td><td><span class="badge badge-red">구조적 문제</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3>3-4. 불법 브로커 주요 관행 (확인된 사례)</h3>
+  <ul>
+    <li><strong>저비용 미끼 광고:</strong> "300만 원에 한국 유학 가능"으로 모객 후, 단계적으로 추가 비용 청구</li>
+    <li><strong>서류 인질 전술:</strong> 원본 서류를 에이전시가 보관하면서 중도 이탈 방지</li>
+    <li><strong>주소 이전 강요:</strong> 주민등록 이전 명목으로 추가 수수료 수백만 원 청구</li>
+    <li><strong>아르바이트 알선 사기:</strong> 한국 현지 취업 알선 명목으로 200~400만 VND 선불 수취 후 잠적</li>
+    <li><strong>월급 허위 광고:</strong> "월 40~50만 원 아르바이트" 광고 (실제 합법 수입: 주 20시간 한도, 월 10~18만 원 수준)</li>
+    <li><strong>비자 보장 허위 광고:</strong> "비자 100% 승인 보장" 홍보 → 불이행 시 환불 거부</li>
+  </ul>
+</div>
+
+<!-- ============================
+     SECTION 4: 채널·커뮤니티
+============================= -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">학생 정보 탐색 채널 및 주요 커뮤니티</div>
+  </div>
+
+  <h3>4-1. 주요 Facebook 그룹 및 페이지</h3>
+  <div class="channel-grid">
+    <div class="channel-card">
+      <div class="platform">FACEBOOK GROUP</div>
+      <div class="name">Hội du học sinh Việt Nam tại Hàn Quốc</div>
+      <div class="meta">멤버 31,000+ | 주한 베트남 유학생 총회 공식 그룹</div>
+    </div>
+    <div class="channel-card">
+      <div class="platform">FACEBOOK GROUP</div>
+      <div class="name">Cộng đồng du học sinh Việt Nam tại Hàn Quốc</div>
+      <div class="meta">멤버 225,000+ | 한국 생활 정보 공유 최대 그룹</div>
+    </div>
+    <div class="channel-card">
+      <div class="platform">FACEBOOK GROUP</div>
+      <div class="name">Du học sinh Việt Nam tại Hàn Quốc (HQNN)</div>
+      <div class="meta">멤버 수만 명 | 일반 유학생 생활 정보</div>
+    </div>
+    <div class="channel-card">
+      <div class="platform">FACEBOOK PAGE</div>
+      <div class="name">각 에이전시 공식 페이지</div>
+      <div class="meta">Alpha·Zila·MAP 등 수천~수만 팔로워 운영</div>
+    </div>
+    <div class="channel-card">
+      <div class="platform">FACEBOOK GROUP</div>
+      <div class="name">대학별 베트남 학생 그룹</div>
+      <div class="meta">SNU·Soongsil·Sogang·SKKU 등 대학별 그룹 다수</div>
+    </div>
+    <div class="channel-card">
+      <div class="platform">FACEBOOK GROUP</div>
+      <div class="name">Viet Professionals in Korea</div>
+      <div class="meta">E7·F2 비자 네트워크, 취업·비자 정보</div>
+    </div>
+  </div>
+
+  <h3>4-2. Zalo·TikTok·YouTube 활용 현황</h3>
+  <table>
+    <thead>
+      <tr><th>플랫폼</th><th>활용 방식</th><th>규모·현황</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Zalo</strong></td>
+        <td>한국어 학습 그룹, 유학 정보 교환, 지역별 학생 모임</td>
+        <td>베트남 국민 메신저, 유학생 대부분 사용. 한국어 학습 그룹 다수 운영</td>
+      </tr>
+      <tr>
+        <td><strong>TikTok</strong></td>
+        <td>유학 생활 브이로그, 에이전시 광고 콘텐츠, 한국어 학습 콘텐츠</td>
+        <td>#베트남유학생 #한국유학 해시태그 대량 콘텐츠 존재. 에이전시들의 주요 신규 고객 채널</td>
+      </tr>
+      <tr>
+        <td><strong>YouTube</strong></td>
+        <td>한국 유학 생활 브이로그, 에이전시 소개 영상, 비자 준비 가이드</td>
+        <td>베트남 유학생 YouTuber 다수. 에이전시 보다 개인 콘텐츠 신뢰도 높음</td>
+      </tr>
+      <tr>
+        <td><strong>Instagram</strong></td>
+        <td>에이전시 브랜딩, 캠퍼스 라이프 이미지</td>
+        <td>Alpha 인스타(@duhocalpha.vn) 등 에이전시 공식 계정 운영</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>4-3. 한국어 교육 관련 온라인 커뮤니티</h3>
+  <ul>
+    <li>Zalo 한국어 문법 학습 그룹 (무료 운영, 수천 명 참여)</li>
+    <li>베트남 내 세종학당 온라인 과정 (정부 공식 운영)</li>
+    <li>하노이·호치민 한국교육원 SNS 채널 (유학 정보 + 한국어 학습)</li>
+    <li>Study in Korea 공식 웹사이트 (studyinkorea.go.kr) — 한국 정부 운영, 영어·베트남어 지원</li>
+    <li>K-MOOC 한국어 강좌 478개 (2025년 기준)</li>
+  </ul>
+
+  <div class="note-box">
+    <strong>인사이트:</strong> 베트남 학생의 정보 탐색 경로는 ① 지인 소개·입소문 → ② 에이전시 SNS 광고 (FB/TikTok) → ③ 온라인 그룹 검색 → ④ 에이전시 상담 순입니다. 정부 공식 채널(Study in Korea)보다 소셜미디어·입소문 의존도가 훨씬 높습니다.
+  </div>
+</div>
+
+<!-- ============================
+     SECTION 5: 서비스 분석
+============================= -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">주요 에이전시 5개사 서비스 비교 분석</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:12%">에이전시</th>
+        <th style="width:18%">핵심 서비스</th>
+        <th style="width:15%">수수료 정책</th>
+        <th style="width:15%">디지털화 수준</th>
+        <th style="width:18%">SNS·마케팅</th>
+        <th style="width:22%">차별화 포인트 / 한계</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Du Học Alpha</strong></td>
+        <td>한국어 교육 + 유학 일괄, 전국 지사</td>
+        <td>패키지 형태, 구체적 금액 비공개</td>
+        <td>웹사이트 + FB + IG 운영. 온라인 상담 폼 존재</td>
+        <td>FB 수만 팔로워, IG 활성화, 전국 지역별 FB 페이지</td>
+        <td><strong>강점:</strong> 전국망, 브랜드 인지도<br><strong>한계:</strong> 앱·온라인 지원 시스템 없음</td>
+      </tr>
+      <tr>
+        <td><strong>Zila Education</strong></td>
+        <td>한국 전문, 비자 대행, 숙소 안내, 생활 지원</td>
+        <td>서비스별 개별 청구 (추정)</td>
+        <td>웹사이트 + FB 운영. 온라인 예약 기능 일부</td>
+        <td>FB 페이지 활성 운영, 후기·사례 콘텐츠 집중</td>
+        <td><strong>강점:</strong> 남부 시장 지배력<br><strong>한계:</strong> CRM·앱 없음</td>
+      </tr>
+      <tr>
+        <td><strong>Du Học MAP</strong></td>
+        <td>합격 보장 후 수수료 정책, 주요 대학 공식 제휴</td>
+        <td><strong>합격 전 수수료 없음</strong> (가장 투명한 모델)</td>
+        <td>블로그·정보 콘텐츠 강점. 온라인 상담</td>
+        <td>콘텐츠 마케팅 중심, 유용한 정보 포스팅</td>
+        <td><strong>강점:</strong> 신뢰 모델, 비용 투명성<br><strong>한계:</strong> 서비스 범위 좁음</td>
+      </tr>
+      <tr>
+        <td><strong>Du Học Sunny</strong></td>
+        <td>비자 전문, 고비자 승인율 표방</td>
+        <td>100% 투명 약속, 추가 비용 없음 표방</td>
+        <td>기본 웹사이트. 디지털화 낮음</td>
+        <td>FB 운영, 비자 성공 사례 홍보</td>
+        <td><strong>강점:</strong> 비자 전문화<br><strong>한계:</strong> 입학 후 지원 없음</td>
+      </tr>
+      <tr>
+        <td><strong>Korea School HR</strong></td>
+        <td>한국어 교육 + 유학 + 취업 연계 시도</td>
+        <td>교육·유학·취업 패키지</td>
+        <td>웹사이트 운영</td>
+        <td>제한적 SNS 활동</td>
+        <td><strong>강점:</strong> 취업 연계 시도<br><strong>한계:</strong> 실질적 취업 연계망 미약</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>공통된 서비스 공백</h3>
+  <ul>
+    <li>입국 후 정착 지원 (숙소 실사, 생활 가이드, 행정 처리) — 사실상 없음</li>
+    <li>온라인 지원 시스템, 진행 상황 추적 대시보드 — 전무</li>
+    <li>졸업 후 취업 연계 서비스 — 극히 초보 수준</li>
+    <li>재학 중 학업 지원 (한국어 튜터링, 학사 일정 안내) — 없음</li>
+    <li>학부모 대상 정보 서비스 — 없음 (의사결정자는 학부모인데)</li>
+    <li>사후 피해 구제 채널 — 없음</li>
+  </ul>
+</div>
+
+<!-- ============================
+     SECTION 6: 시장 공백 & 소랜코 기회
+============================= -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">시장 공백 분석 및 소프트랜드코리아 차별화 포인트</div>
+  </div>
+
+  <h3>6-1. 시장의 핵심 문제 (확인된 데이터)</h3>
+  <div class="danger-box" style="margin-bottom:12px;">
+    <strong>유학생 불법체류 급증:</strong> 외국인 유학생 불법체류자 3만 명 돌파 (2024년). D-2(학위과정) 비자 불법체류자 중 베트남이 <strong>69.7%</strong>, D-4(어학연수) 비자는 무려 <strong>88.9%</strong>가 베트남 출신입니다.
+  </div>
+  <div class="danger-box">
+    <strong>학업 중도 포기율 고착:</strong> 유학생 중도 탈락률 2021년 6.6% → 2022년 7.11% → 2023년 7.05%로 고착화. 브로커 비용 상환 부담이 직접적 원인입니다.
+  </div>
+
+  <h3>6-2. 에이전시 불만 요인 (뉴스·커뮤니티 분석)</h3>
+  <div class="gap-list">
+    <div class="gap-card">
+      <div class="icon">💸</div>
+      <div class="title">과다·불투명 수수료</div>
+      <div class="desc">계약 전후 비용이 달라지거나 숨겨진 항목이 계속 추가됨. 특히 서류 강제 보관 후 이탈 방지</div>
+    </div>
+    <div class="gap-card">
+      <div class="icon">🚪</div>
+      <div class="title">입학 후 방치</div>
+      <div class="desc">한국 도착 후 실질적 지원 없음. 숙소·은행·행정 처리 등 혼자 해결해야 함</div>
+    </div>
+    <div class="gap-card">
+      <div class="icon">📋</div>
+      <div class="title">허위·과장 정보</div>
+      <div class="desc">"비자 100% 보장", "월 50만원 아르바이트" 등 사실과 다른 광고. 현실과의 괴리에 배신감</div>
+    </div>
+    <div class="gap-card">
+      <div class="icon">💼</div>
+      <div class="title">취업 정보 부재</div>
+      <div class="desc">졸업 후 한국 취업·비자 전환 방법을 에이전시가 안내하지 않음. 최대 관심사인데 공백</div>
+    </div>
+    <div class="gap-card">
+      <div class="icon">🏫</div>
+      <div class="title">학교 선정 편향</div>
+      <div class="desc">커미션 높은 대학 우선 추천. 학생 적성·목표와 무관한 배치</div>
+    </div>
+    <div class="gap-card">
+      <div class="icon">📱</div>
+      <div class="title">디지털 서비스 전무</div>
+      <div class="desc">지원 현황, 서류 제출 현황 등을 온라인으로 확인하는 수단이 없음. 모든 것이 오프라인·카톡</div>
+    </div>
+  </div>
+
+  <h3>6-3. 정부·대학의 자체 해결 시도</h3>
+  <ul>
+    <li>한국 교육부 Study Korea 포털 강화 (다국어 지원 확대)</li>
+    <li>하노이·호치민 한국교육원 연간 유학 설명회 개최</li>
+    <li>2025년 서울 베트남 유학생 채용박람회 첫 개최 (500명 참가)</li>
+    <li>일부 은행(전북은행 등)의 외국인 유학생 금융 지원 협약</li>
+    <li>그러나 <strong>에이전시 전체 생태계 혁신은 정부 영역 밖</strong> → 민간 플랫폼의 기회</li>
+  </ul>
+
+  <h3>6-4. 소프트랜드코리아 차별화 전략 (소랜코 포지셔닝)</h3>
+  <div class="insight-box">
+    <h3>소랜코 vs. 기존 에이전시 — 핵심 차별점</h3>
+    <div class="opp-list" style="grid-template-columns: 1fr 1fr;">
+      <div class="opp-card">
+        <div class="num-badge">기회 1</div>
+        <div class="title">투명한 가격 구조</div>
+        <div class="desc">수수료 전액 공개, 합격 후 청구 방식. MAP의 선불 없음 정책을 플랫폼 표준으로 확장</div>
+      </div>
+      <div class="opp-card">
+        <div class="num-badge">기회 2</div>
+        <div class="title">디지털 지원 플랫폼</div>
+        <div class="desc">지원 현황 실시간 트래킹, 서류 디지털 체크리스트, 비자 진행 대시보드. 경쟁사 전원 미보유</div>
+      </div>
+      <div class="opp-card">
+        <div class="num-badge">기회 3</div>
+        <div class="title">입국 후 정착 패키지</div>
+        <div class="desc">공항 픽업, 숙소 연계, 은행 개설 동행, 행정 처리 지원. 업계 최초 서비스화 가능</div>
+      </div>
+      <div class="opp-card">
+        <div class="num-badge">기회 4</div>
+        <div class="title">취업 연계 로드맵</div>
+        <div class="desc">입학 전부터 졸업 후 취업 비자(E-7) 전환까지 전 단계 가이드. 최대 수요 포인트 선점</div>
+      </div>
+      <div class="opp-card">
+        <div class="num-badge">기회 5</div>
+        <div class="title">학부모 커뮤니케이션</div>
+        <div class="desc">실제 의사결정자는 학부모. 정기 학업 리포트, 학부모 전용 안내 채널 — 업계 공백 영역</div>
+      </div>
+      <div class="opp-card">
+        <div class="num-badge">기회 6</div>
+        <div class="title">커미션 구조 공개화</div>
+        <div class="desc">대학 커미션을 학생에게 공개·환원하는 구조 설계. '브로커 → 플랫폼' 전환의 명분과 실익</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>6-5. 핵심 인사이트 요약</h3>
+  <table>
+    <thead>
+      <tr><th>관점</th><th>현황</th><th>소랜코 기회</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>시장 규모</td>
+        <td>베트남→한국 유학생 10만 명 돌파. 2027년까지 연 15~20% 성장 예상</td>
+        <td>연간 수천~수만 명 신규 학생이 에이전시 선택을 앞둠</td>
+      </tr>
+      <tr>
+        <td>브로커 지배</td>
+        <td>80% 브로커 경유, 이들 중 다수가 불법·비공식</td>
+        <td>합법·투명 플랫폼으로의 전환 수요 잠재력 막대</td>
+      </tr>
+      <tr>
+        <td>디지털화</td>
+        <td>기존 에이전시 전원 오프라인 의존, 온라인 지원 시스템 없음</td>
+        <td>플랫폼화 선점 가능. 기술 장벽이 낮은 시장</td>
+      </tr>
+      <tr>
+        <td>정착 서비스</td>
+        <td>입국 후 지원 서비스 전무 (모든 에이전시)</td>
+        <td>블루오션. '유학 전-중-후' 일괄 서비스 최초 제공자 지위</td>
+      </tr>
+      <tr>
+        <td>취업 연계</td>
+        <td>유학 후 한국 취업 니즈 폭발적, 공급 없음</td>
+        <td>E-7·F-2 비자 로드맵 서비스화 → LTV(고객 생애 가치) 극대화</td>
+      </tr>
+      <tr>
+        <td>규제 환경</td>
+        <td>한국 정부, 브로커 단속 강화 기조 (2024~2025년 연속 보도)</td>
+        <td>합법·투명 플랫폼이 정부 파트너로 포지셔닝 가능</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 조사 방법론 -->
+<div class="section" style="background:var(--gray-100);">
+  <div class="section-header" style="border-bottom:1px solid var(--border);">
+    <div class="section-title" style="font-size:14px; color:var(--gray-600);">조사 방법론 및 데이터 신뢰도</div>
+  </div>
+  <p style="font-size:12px; color:var(--gray-600);">본 보고서는 2026년 4월 기준 웹서치(한국어·베트남어·영어)를 통해 수집된 공개 정보를 종합한 것입니다. 인용된 통계의 출처: 법무부 체류외국인 현황, 교육부 외국인 유학생 통계, 서울경제·서울신문 보도, ICEF Monitor 시장 분석, 베트남 현지 에이전시 공식 웹사이트, 베트남 교육훈련부(MOET) 발표 자료. 에이전시 수수료·커미션 항목 중 일부는 공개 자료가 없어 추정으로 표기하였습니다.</p>
+</div>
+
+<div class="footer">
+  Softland Korea — 베트남 한국 유학 에이전시 시장 조사 보고서 | 2026.04 작성
+</div>
+
+</body>
+</html>
